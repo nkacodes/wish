@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Azmat!</title>
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 50%, #ffffff 100%);
+    background-size: 400% 400%;
+    animation: gradientShift 12s ease infinite;
+    overflow-x: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  @keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  canvas#confettiCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 10;
+  }
+
+  .card {
+    position: relative;
+    z-index: 5;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(10px);
+    border-radius: 24px;
+    padding: 40px 30px;
+    max-width: 480px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+    animation: popIn 1s ease-out;
+  }
+
+  @keyframes popIn {
+    0% {
+      opacity: 0;
+      transform: scale(0.7) translateY(40px);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+  }
+
+  .balloons {
+    font-size: 2.2rem;
+    margin-bottom: 10px;
+    animation: float 3s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  h1 {
+    font-size: clamp(1.8rem, 6vw, 2.6rem);
+    color: #1565c0;
+    margin-bottom: 18px;
+    text-shadow: 2px 2px 0 rgba(255, 255, 255, 0.5);
+    line-height: 1.3;
+  }
+
+  .cake {
+    font-size: 3rem;
+    margin: 10px 0;
+    animation: wiggle 2s ease-in-out infinite;
+  }
+
+  @keyframes wiggle {
+    0%, 100% { transform: rotate(-4deg); }
+    50% { transform: rotate(4deg); }
+  }
+
+  .message {
+    font-size: clamp(1rem, 3.5vw, 1.15rem);
+    color: #2c3e50;
+    line-height: 1.8;
+    margin: 20px 0;
+    padding: 0 5px;
+  }
+
+  .signature {
+    margin-top: 25px;
+    font-size: 1rem;
+    color: #1565c0;
+    font-weight: 600;
+    font-style: italic;
+  }
+
+  .btn {
+    margin-top: 25px;
+    padding: 12px 30px;
+    font-size: 1rem;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #1e88e5, #64b5f6);
+    color: white;
+    cursor: pointer;
+    font-weight: 600;
+    box-shadow: 0 8px 20px rgba(30, 136, 229, 0.4);
+    transition: transform 0.2s ease;
+  }
+
+  .btn:active {
+    transform: scale(0.95);
+  }
+
+  /* Surprise screen */
+  .surprise-screen {
+    position: relative;
+    z-index: 5;
+    text-align: center;
+  }
+
+  .surprise-text {
+    color: #fff;
+    font-size: clamp(1.2rem, 4.5vw, 1.6rem);
+    font-weight: 600;
+    margin-bottom: 35px;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.2);
+  }
+
+  /* Envelope */
+  .envelope-wrap {
+    position: relative;
+    width: 260px;
+    height: 180px;
+    margin: 0 auto;
+    cursor: pointer;
+    perspective: 1000px;
+    animation: envelopeFloat 3s ease-in-out infinite;
+  }
+
+  @keyframes envelopeFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  .envelope-wrap:active {
+    transform: scale(0.97);
+  }
+
+  .envelope-body {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 145px;
+    background: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 15px 35px rgba(13, 71, 161, 0.35);
+    overflow: hidden;
+    z-index: 2;
+  }
+
+  .envelope-body::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #e3f2fd 0%, #ffffff 50%, #e3f2fd 100%);
+  }
+
+  .envelope-flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 0;
+    border-left: 130px solid transparent;
+    border-right: 130px solid transparent;
+    border-top: 95px solid #64b5f6;
+    transform-origin: top;
+    transition: transform 0.7s cubic-bezier(0.6, -0.28, 0.74, 0.05);
+    z-index: 4;
+    filter: drop-shadow(0 4px 6px rgba(13, 71, 161, 0.25));
+  }
+
+  .envelope-wrap.open .envelope-flap {
+    transform: rotateX(180deg);
+    z-index: 1;
+  }
+
+  .envelope-seal {
+    position: absolute;
+    top: 68px;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 46px;
+    height: 46px;
+    background: linear-gradient(135deg, #1565c0, #1e88e5);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    z-index: 5;
+    box-shadow: 0 4px 10px rgba(13, 71, 161, 0.4);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+  }
+
+  .envelope-wrap.open .envelope-seal {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.4);
+  }
+
+  .letter {
+    position: absolute;
+    bottom: 14px;
+    left: 50%;
+    transform: translateX(-50%) translateY(0);
+    width: 86%;
+    background: #ffffff;
+    border-radius: 6px;
+    padding: 14px 12px;
+    box-shadow: 0 6px 16px rgba(13, 71, 161, 0.2);
+    z-index: 3;
+    transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+    font-size: 0.78rem;
+    color: #1565c0;
+    font-weight: 600;
+  }
+
+  .envelope-wrap.open .letter {
+    transform: translateX(-50%) translateY(-210px);
+  }
+
+  /* Hidden state for the card before reveal */
+  .card {
+    display: none;
+  }
+
+  .card.show {
+    display: block;
+    animation: popIn 0.8s ease-out;
+  }
+
+  .hidden {
+    display: none !important;
+  }
+
+  @media (max-width: 400px) {
+    .card {
+      padding: 30px 20px;
+    }
+    .envelope-wrap {
+      width: 220px;
+      height: 155px;
+    }
+    .envelope-flap {
+      border-left-width: 110px;
+      border-right-width: 110px;
+      border-top-width: 80px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="confettiCanvas"></canvas>
+
+<div class="surprise-screen" id="surpriseScreen">
+  <div class="surprise-text">A little surprise is waiting for you, Chikuu...</div>
+  <div class="envelope-wrap" id="envelopeWrap" onclick="revealSurprise()">
+    <div class="letter">💌 For Azmat</div>
+    <div class="envelope-body"></div>
+    <div class="envelope-flap"></div>
+    <div class="envelope-seal">💙</div>
+  </div>
+</div>
+
+<div class="card" id="messageCard">
+  <div class="balloons">🎈🎉🎈</div>
+  <div class="cake">🎂</div>
+  <h1>Happy Birthday Azmat!</h1>
+  <p class="message">
+    Chikuu, you are such an amazing person, and today is all about celebrating you! 
+    Wishing you a lifetime of good health and endless happiness, because that's exactly 
+    what you deserve. And you are strong azmat you truly are and honestly, you've 
+    always been an amazing friend to me. And yeah stop geting angry on me azmatt. Have the best birthday ever! 🎊
+  </p>
+  <div class="signature">With love, always 💕</div>
+  <button class="btn" onclick="burstConfetti()">Celebrate Again 🎉</button>
+</div>
+
+<script>
+  const canvas = document.getElementById('confettiCanvas');
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  window.addEventListener('resize', () => {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  });
+
+  const colors = ['#1e88e5', '#64b5f6', '#90caf9', '#bbdefb', '#ffffff', '#42a5f5', '#0d47a1', '#e3f2fd'];
+
+  function randomRange(min, max) {
+    return Math.random() * (max - min) + min;
+  }
+
+  class ConfettiPiece {
+    constructor() {
+      this.reset();
+    }
+    reset() {
+      this.x = randomRange(0, canvas.width);
+      this.y = randomRange(-canvas.height, 0);
+      this.size = randomRange(6, 12);
+      this.speedY = randomRange(1.5, 4);
+      this.speedX = randomRange(-1.5, 1.5);
+      this.color = colors[Math.floor(Math.random() * colors.length)];
+      this.rotation = randomRange(0, 360);
+      this.rotationSpeed = randomRange(-5, 5);
+      this.shape = Math.random() > 0.5 ? 'rect' : 'circle';
+      this.opacity = randomRange(0.7, 1);
+    }
+    update() {
+      this.y += this.speedY;
+      this.x += this.speedX + Math.sin(this.y * 0.01) * 0.5;
+      this.rotation += this.rotationSpeed;
+      if (this.y > canvas.height + 20) {
+        this.y = randomRange(-50, -10);
+        this.x = randomRange(0, canvas.width);
+      }
+    }
+    draw() {
+      ctx.save();
+      ctx.translate(this.x, this.y);
+      ctx.rotate((this.rotation * Math.PI) / 180);
+      ctx.globalAlpha = this.opacity;
+      ctx.fillStyle = this.color;
+      if (this.shape === 'rect') {
+        ctx.fillRect(-this.size / 2, -this.size / 4, this.size, this.size / 2);
+      } else {
+        ctx.beginPath();
+        ctx.arc(0, 0, this.size / 2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+  }
+
+  let confettiPieces = [];
+  const baseCount = window.innerWidth < 500 ? 60 : 110;
+  for (let i = 0; i < baseCount; i++) {
+    confettiPieces.push(new ConfettiPiece());
+  }
+
+  let confettiRunning = false;
+  let burstPieces = [];
+
+  function animateConfetti() {
+    if (!confettiRunning) return;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    confettiPieces.forEach(piece => {
+      piece.update();
+      piece.draw();
+    });
+
+    burstPieces.forEach(p => {
+      p.update();
+      p.draw();
+    });
+    burstPieces = burstPieces.filter(p => p.y < canvas.height + 50 && p.life < 300);
+
+    requestAnimationFrame(animateConfetti);
+  }
+
+  // Reveal the surprise: open the envelope, then show the message card and start confetti
+  let alreadyRevealed = false;
+
+  function revealSurprise() {
+    if (alreadyRevealed) return;
+    alreadyRevealed = true;
+
+    const envelopeWrap = document.getElementById('envelopeWrap');
+    const surpriseScreen = document.getElementById('surpriseScreen');
+    const messageCard = document.getElementById('messageCard');
+
+    envelopeWrap.classList.add('open');
+
+    if (!confettiRunning) {
+      confettiRunning = true;
+      animateConfetti();
+    }
+
+    // let the letter slide out of the envelope before swapping to the full message card
+    setTimeout(() => {
+      surpriseScreen.classList.add('hidden');
+      messageCard.classList.add('show');
+      burstConfetti();
+    }, 900);
+  }
+
+  // Extra confetti burst class for button click
+  class BurstPiece extends ConfettiPiece {
+    constructor() {
+      super();
+      this.x = canvas.width / 2 + randomRange(-50, 50);
+      this.y = canvas.height / 2;
+      this.speedY = randomRange(-8, -3);
+      this.speedX = randomRange(-6, 6);
+      this.gravity = 0.15;
+      this.life = 0;
+    }
+    update() {
+      this.speedY += this.gravity;
+      this.y += this.speedY;
+      this.x += this.speedX;
+      this.rotation += this.rotationSpeed;
+      this.life++;
+    }
+  }
+
+  function burstConfetti() {
+    for (let i = 0; i < 80; i++) {
+      burstPieces.push(new BurstPiece());
+    }
+    if (!confettiRunning) {
+      confettiRunning = true;
+      animateConfetti();
+    }
+  }
+</script>
+
+</body>
+</html>
